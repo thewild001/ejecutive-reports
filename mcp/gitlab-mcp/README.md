@@ -74,6 +74,20 @@ Ver también `mcp.json.example`.
 | `analizar_grupo_salud` | Panorama de un grupo y sus subgrupos |
 | `analizar_vision_general` | Visión general de proyectos accesibles |
 
+## Skills (Agent Skills)
+
+La carpeta `skills/` sigue la [especificación Agent Skills](https://agentskills.io/specification): cada skill es un directorio con un `SKILL.md` (frontmatter `name` y `description`, instrucciones, y opcionalmente `references/` y `scripts/`). Explican qué herramienta usar en cada caso y cómo interpretar los resultados.
+
+| Skill | Para qué |
+|-------|----------|
+| `gitlab-project-health` | Diagnóstico de salud de un proyecto y qué corregir primero |
+| `gitlab-portfolio-overview` | Panorama de un grupo o de toda la instancia, ordenado por riesgo |
+| `gitlab-delivery-flow` | Cuellos de botella en revisión de MRs, pipelines e issues |
+| `gitlab-team-activity` | Contribuciones, tendencia y factor bus, con cautelas |
+| `gitlab-mcp-setup` | Configuración, diagnóstico y script `check_connection.py` |
+
+El servidor las publica como recursos MCP `skill://<nombre>/SKILL.md` (con `fastmcp` reciente, probado con 4.2.8). Con una versión que no incluya el proveedor de skills arranca igual y avisa en stderr. Para usarlas desde un cliente que lea skills del disco, copia o enlaza las carpetas de `skills/` a su directorio de skills. `tests/test_mcp_skills.py` valida el formato y que las herramientas citadas existan.
+
 ## Docker
 
 ```bash

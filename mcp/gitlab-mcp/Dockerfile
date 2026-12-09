@@ -19,6 +19,7 @@ RUN pip install --no-cache-dir -r requirements.txt
 # Copiar el código de la aplicación
 COPY server.py .
 COPY main.py .
+COPY skills ./skills
 
 # Variables de entorno por defecto (se sobrescriben con .env o env_file)
 # ⚠ NO poner la token real aquí — queda grabada en la imagen.

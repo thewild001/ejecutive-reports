@@ -86,6 +86,21 @@ Consulta básica: `list_projects`, `get_project`, `get_project_members`, `get_me
 | `add_note` | Agrega un comentario a una tarea |
 | `log_time` | Imputa horas a una tarea (fecha por defecto: hoy) |
 
+## Skills (Agent Skills)
+
+La carpeta `skills/` sigue la [especificación Agent Skills](https://agentskills.io/specification): cada skill es un directorio con un `SKILL.md` (frontmatter `name` y `description`, instrucciones, y opcionalmente `references/` y `scripts/`). Explican qué herramienta usar en cada caso y cómo escribir sin riesgo.
+
+| Skill | Para qué |
+|-------|----------|
+| `gespro-daily-pulse` | Pulso diario: vencidas, actividad reciente y estancadas |
+| `gespro-project-status` | Estado ejecutivo de un proyecto |
+| `gespro-workload-capacity` | Carga por persona, horas estimadas e invertidas |
+| `gespro-planning-deadlines` | Hitos, vencimientos próximos y dependencias |
+| `gespro-safe-writes` | Protocolo para `create_issue`, `update_issue`, `add_note` y `log_time` |
+| `gespro-mcp-setup` | Configuración, diagnóstico y script `check_connection.py` |
+
+El servidor las publica como recursos MCP `skill://<nombre>/SKILL.md` (con `fastmcp` reciente, probado con 4.2.8). Con una versión que no incluya el proveedor de skills arranca igual y avisa en stderr. Para usarlas desde un cliente que lea skills del disco, copia o enlaza las carpetas de `skills/` a su directorio de skills. `tests/test_mcp_skills.py` valida el formato y que las herramientas citadas existan.
+
 ## Variables de entorno
 
 | Variable             | Defecto                       | Descripción                                            |

@@ -214,7 +214,38 @@ redmine = create_redmine_client(
 )
 
 # Initialize FastMCP
-mcp = FastMCP("gespro-mcp")
+mcp = FastMCP(
+    "gespro-mcp",
+    instructions=(
+        "Consulta de proyectos, tareas, carga y plazos de Redmine/GESPRO. "
+        "Las skills publicadas como recursos skill:// explican cómo usar las herramientas "
+        "(pulso diario, estado de proyecto, carga, planificación). Antes de usar create_issue, "
+        "update_issue, add_note o log_time lee la skill gespro-safe-writes y confirma cada cambio."
+    ),
+)
+
+
+def _register_skills(server: "FastMCP", log: logging.Logger) -> None:
+    """Publica la carpeta skills/ como recursos `skill://` (formato Agent Skills).
+
+    Es opcional: si la versión de fastmcp no incluye el proveedor de skills, el
+    servidor arranca igual con sus herramientas y lo avisa en stderr.
+    """
+    skills_dir = Path(__file__).resolve().parent / "skills"
+    if not skills_dir.is_dir():
+        return
+    try:
+        from fastmcp.skills.provider import SkillsDirectoryProvider
+    except ImportError:
+        try:
+            from fastmcp.server.providers.skills import SkillsDirectoryProvider
+        except ImportError:
+            log.warning("Esta versión de fastmcp no publica skills; se omite skills/ (actualiza fastmcp).")
+            return
+    server.add_provider(SkillsDirectoryProvider(skills_dir))
+    log.info("Skills publicadas desde %s", skills_dir)
+
+_register_skills(mcp, logger)
 
 
 class ProjectInfo(BaseModel):
